@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>财历 FinCal · 财税与统计合规日历</title>
+    <link rel="icon" type="image/png" href="/favicon.png?v=c1" />
+    <link rel="apple-touch-icon" href="/brand-icon-512.png?v=c1" />
+    <script>
+      try {
+        var fs = localStorage.getItem('cc_font_size_preset_v1');
+        if (fs && /^(compact|standard|comfortable|large|xlarge)$/.test(fs)) {
+          document.documentElement.setAttribute('data-font-size', fs);
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="bg-[#F2F2F7] text-[#1C1C1E] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

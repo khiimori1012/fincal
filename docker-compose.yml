@@ -1,0 +1,25 @@
+services:
+  fincal:
+    container_name: fincal
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    restart: unless-stopped
+    # Host network allows binding 127.0.0.1:8085 for Synology DSM Reverse Proxy (HTTPS :8443)
+    # and reaching local Synology MailPlus-Server on 127.0.0.1:465 without exposing extra ports.
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Shanghai
+      DB_PATH: /app/data/compliance.db
+    volumes:
+      - ./data:/app/data
+    stop_grace_period: 15s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

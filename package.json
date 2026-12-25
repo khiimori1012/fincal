@@ -1,0 +1,21 @@
+{
+  "name": "compliance-calendar-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"npm --workspace @cc/server run dev\" \"npm --workspace @cc/web run dev\"",
+    "build": "npm --workspace @cc/core run build && npm --workspace @cc/web run build && npm --workspace @cc/server run build",
+    "start": "npm --workspace @cc/server run start",
+    "reset-password": "npm --workspace @cc/server run reset-password --",
+    "test": "npm --workspace @cc/core run test && npm --workspace @cc/server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}
